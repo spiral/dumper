@@ -18,7 +18,7 @@ if (!\function_exists('\\rr\\dd')) {
          * @var mixed $var
          */
         foreach ($vars as $var) {
-            $dump = $dumper->dump((new VarCloner)->cloneVar($var), true);
+            $dump = $dumper->dump((new VarCloner())->cloneVar($var), true);
             if ($dump !== null) {
                 $exception->addDump($dump);
             }

@@ -23,14 +23,18 @@ final class DumperBootloader extends Bootloader
         $cliDumper = $this->makeCliDumper();
         $cliDumper->setColors(true);
 
-        VarDumper::setHandler(static function (mixed $var) use ($htmlDumper, $cliDumper): void {
-            $cloner = new VarCloner();
+        VarDumper::setHandler(static function (mixed $var, ?string $label = null) use ($htmlDumper, $cliDumper): void {
+            $data = (new VarCloner())->cloneVar($var);
+            if ($label !== null) {
+                $data = $data->withContext(['label' => $label]);
+            }
+
             if (\ob_get_level() > 0) {
-                $htmlDumper->dump($cloner->cloneVar($var));
+                $htmlDumper->dump($data);
                 return;
             }
 
-            $cliDumper->dump($cloner->cloneVar($var));
+            $cliDumper->dump($data);
         });
     }
 
@@ -40,7 +44,7 @@ final class DumperBootloader extends Bootloader
     private function makeHtmlDumper(): BaseHtmlDumper
     {
         return new HtmlDumper(static function (string $line, int $depth, string $indentPad): void {
-            if (-1 !== $depth) {
+            if ($depth !== -1) {
                 echo \str_repeat($indentPad, $depth) . $line . "\n";
                 return;
             }
