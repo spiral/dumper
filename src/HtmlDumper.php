@@ -9,6 +9,7 @@ use Symfony\Component\VarDumper\Dumper\HtmlDumper as BaseHtmlDumper;
 
 final class HtmlDumper extends BaseHtmlDumper
 {
+    #[\Override]
     public function dump(Data $data, $output = null, array $extraDisplayOptions = []): ?string
     {
         $this->headerIsDumped = false;

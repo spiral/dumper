@@ -34,6 +34,9 @@ final class DumperBootloader extends Bootloader
         });
     }
 
+    /**
+     * @psalm-suppress ForbiddenCode The HTML dump goes to the active output buffer, which the dump handler requires.
+     */
     private function makeHtmlDumper(): BaseHtmlDumper
     {
         return new HtmlDumper(static function (string $line, int $depth, string $indentPad): void {

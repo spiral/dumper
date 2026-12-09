@@ -20,10 +20,6 @@
         </ignoreFiles>
     </projectFiles>
     <issueHandlers>
-        <RedundantConditionGivenDocblockType errorLevel="suppress" />
-        <RedundantCastGivenDocblockType errorLevel="suppress" />
-        <RedundantCondition errorLevel="suppress" />
-        <DocblockTypeContradiction errorLevel="suppress" />
         <!-- Making public classes final would break BC for users who extend them -->
         <ClassMustBeFinal errorLevel="suppress" />
     </issueHandlers>
