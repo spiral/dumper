@@ -88,6 +88,20 @@ final class DumperBootloaderTest
             ->contains('spiral-value');
     }
 
+    public function keepsDumpLabelInHtmlOutput(): void
+    {
+        (new DumperBootloader())->init();
+
+        \ob_start();
+        try {
+            VarDumper::dump(42, 'user');
+        } finally {
+            $output = (string) \ob_get_clean();
+        }
+
+        Assert::string($output)->contains('<span class=sf-dump-label>user</span>');
+    }
+
     public function repeatsHtmlHeaderForEveryDump(): void
     {
         (new DumperBootloader())->init();
