@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Spiral\Debug\Tests\Unit\Bootloader;
 
 use Spiral\Debug\Bootloader\DumperBootloader;
+use Spiral\Debug\HtmlDumper;
 use Symfony\Component\VarDumper\VarDumper;
 use Testo\Assert;
 use Testo\Codecov\Covers;
@@ -18,6 +19,7 @@ use Testo\Test;
  */
 #[Test]
 #[Covers(DumperBootloader::class)]
+#[Covers(HtmlDumper::class)]
 final class DumperBootloaderTest
 {
     private mixed $previousHandler = null;
@@ -113,5 +115,22 @@ final class DumperBootloaderTest
         }
 
         Assert::same(\substr_count($output, 'Sfdump = window.Sfdump'), 2);
+    }
+
+    public function indentsNestedHtmlDumpLinesByDepth(): void
+    {
+        (new DumperBootloader())->init();
+
+        \ob_start();
+        try {
+            VarDumper::dump(['outer' => ['inner' => 'deep-value']]);
+        } finally {
+            $output = (string) \ob_get_clean();
+        }
+
+        Assert::string($output)
+            ->matchesRegex('/^ {2}"<span class=sf-dump-key>outer</m')
+            ->matchesRegex('/^ {4}"<span class=sf-dump-key>inner</m')
+            ->contains('deep-value');
     }
 }
