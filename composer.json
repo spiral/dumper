@@ -4,7 +4,6 @@
     "description": "Dumper for PHP variables based on Symfony VarDumper for Spiral Framework and RoadRunner",
     "keywords": [
         "spiral",
-        "spiral-framework",
         "dumper",
         "var-dumper",
         "debug",
