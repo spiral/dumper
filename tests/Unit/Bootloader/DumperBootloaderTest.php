@@ -6,6 +6,8 @@ namespace Spiral\Debug\Tests\Unit\Bootloader;
 
 use Spiral\Debug\Bootloader\DumperBootloader;
 use Spiral\Debug\HtmlDumper;
+use Symfony\Component\VarDumper\Cloner\VarCloner;
+use Symfony\Component\VarDumper\Dumper\CliDumper;
 use Symfony\Component\VarDumper\VarDumper;
 use Testo\Assert;
 use Testo\Codecov\Covers;
@@ -88,6 +90,52 @@ final class DumperBootloaderTest
             ->contains('spiral-value');
     }
 
+    public function endsEveryHtmlDumpWithBlankLine(): void
+    {
+        (new DumperBootloader())->init();
+
+        \ob_start();
+        try {
+            VarDumper::dump('first');
+            VarDumper::dump('second');
+        } finally {
+            $output = (string) \ob_get_clean();
+        }
+
+        Assert::same(\substr_count($output, "</script>\n\n"), 2);
+        Assert::string($output)->matchesRegex('~</script>\n\n$~D');
+    }
+
+    public function skipsCliDumperWhenOutputIsBuffered(): void
+    {
+        (new DumperBootloader())->init();
+        $stderr = \fopen('php://memory', 'w+b');
+        self::installedCliDumper()->setOutput($stderr);
+
+        \ob_start();
+        try {
+            VarDumper::dump('spiral-value');
+        } finally {
+            \ob_end_clean();
+        }
+
+        \rewind($stderr);
+        Assert::same(\stream_get_contents($stderr), '');
+    }
+
+    public function colorsCliDumpEvenWhenStreamIsNotTerminal(): void
+    {
+        (new DumperBootloader())->init();
+        $stream = \fopen('php://memory', 'w+b');
+
+        self::installedCliDumper()->dump((new VarCloner())->cloneVar('spiral-value'), $stream);
+
+        \rewind($stream);
+        Assert::string(\stream_get_contents($stream))
+            ->contains("\033[")
+            ->contains('spiral-value');
+    }
+
     public function keepsDumpLabelInHtmlOutput(): void
     {
         (new DumperBootloader())->init();
@@ -132,5 +180,20 @@ final class DumperBootloaderTest
             ->matchesRegex('/^ {2}"<span class=sf-dump-key>outer</m')
             ->matchesRegex('/^ {4}"<span class=sf-dump-key>inner</m')
             ->contains('deep-value');
+    }
+
+    /**
+     * Testo buffers test output, so the handler never reaches its CLI branch; the dumper it
+     * captured is checked directly instead.
+     */
+    private static function installedCliDumper(): CliDumper
+    {
+        $handler = VarDumper::setHandler(null);
+        VarDumper::setHandler($handler);
+
+        $dumper = (new \ReflectionFunction(\Closure::fromCallable($handler)))->getClosureUsedVariables()['cliDumper'];
+        Assert::instanceOf($dumper, CliDumper::class);
+
+        return $dumper;
     }
 }
