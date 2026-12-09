@@ -19,3 +19,11 @@ jobs:
       php: '["8.2","8.3","8.4","8.5"]'
       dependencies: >-
         ['lowest', 'highest']
+
+  acceptance-windows:
+    uses: spiral/gh-actions/.github/workflows/testo.yml@master
+    with:
+      os: >-
+        ['windows-latest']
+      php: '["8.2","8.5"]'
+      run: php vendor/bin/testo --suite=Acceptance
