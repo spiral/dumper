@@ -47,13 +47,15 @@
         "php": ">= 8.2",
         "buggregator/trap": "^1.8",
         "spiral/boot": "^3.7",
-        "symfony/var-dumper": "^6.1 || ^7.0"
+        "symfony/var-dumper": "^6.1 || ^7.0 || ^8.0"
     },
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.8",
+        "llm/skills": "^1.23",
         "nyholm/psr7": "^1.8",
         "psr/http-factory": "^1.0",
         "psr/http-server-middleware": "^1.0",
+        "roxblnfk/unpoly": "^1.8",
         "testo/testo": "^0.10.62"
     },
     "autoload": {
@@ -80,7 +82,8 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "bamarni/composer-bin-plugin": true
+            "bamarni/composer-bin-plugin": true,
+            "llm/skills": true
         }
     },
     "extra": {

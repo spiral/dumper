@@ -20,6 +20,7 @@ final class DumperMiddleware implements MiddlewareInterface
         private readonly ResponseFactoryInterface $responseFactory,
     ) {}
 
+    #[\Override]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         try {
