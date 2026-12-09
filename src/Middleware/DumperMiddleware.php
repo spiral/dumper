@@ -17,9 +17,8 @@ use Spiral\Debug\Exception\DumpException;
 final class DumperMiddleware implements MiddlewareInterface
 {
     public function __construct(
-        private readonly ResponseFactoryInterface $responseFactory
-    ) {
-    }
+        private readonly ResponseFactoryInterface $responseFactory,
+    ) {}
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -27,7 +26,7 @@ final class DumperMiddleware implements MiddlewareInterface
             return $handler->handle($request);
         } catch (DumpException $e) {
             $response = $this->responseFactory->createResponse($e->getCode());
-            $response->getBody()->write((string)$e);
+            $response->getBody()->write((string) $e);
 
             return $response->withHeader('Content-Type', 'text/html; charset=utf-8');
         }

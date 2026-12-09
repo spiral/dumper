@@ -37,7 +37,7 @@ final class DumperBootloader extends Bootloader
     private function makeHtmlDumper(): BaseHtmlDumper
     {
         return new HtmlDumper(static function (string $line, int $depth, string $indentPad): void {
-            if (-1 !== $depth) {
+            if ($depth !== -1) {
                 echo \str_repeat($indentPad, $depth) . $line . "\n";
                 return;
             }
