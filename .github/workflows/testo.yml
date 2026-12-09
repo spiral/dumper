@@ -24,3 +24,11 @@ jobs:
       codecov-dependencies: highest
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  acceptance-windows:
+    uses: spiral/gh-actions/.github/workflows/testo.yml@master
+    with:
+      os: >-
+        ['windows-latest']
+      php: '["8.2","8.5"]'
+      run: php vendor/bin/testo --suite=Acceptance
