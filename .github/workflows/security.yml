@@ -57,8 +57,6 @@ jobs:
         uses: ramsey/composer-install@v4
         with:
           dependency-versions: ${{ matrix.dependencies }}
-          # vimeo/psalm ^5 caps PHP at 8.3; the audit only reads the resolved package set
-          composer-options: --ignore-platform-req=php+
 
       - name: 🐛 Check installed packages for security vulnerability advisories
         run: composer audit --ansi
