@@ -6,9 +6,6 @@ namespace Spiral\Debug\Tests\Acceptance\Support;
 
 /**
  * A temporary working directory that runs the fixture scripts in real PHP subprocesses.
- *
- * Each subprocess gets the project autoloader through `auto_prepend_file`, so the fixtures read like
- * plain application scripts.
  */
 final class Sandbox
 {
@@ -67,13 +64,7 @@ final class Sandbox
             2 => ['file', $stderr, 'w'],
         ];
 
-        $command = [
-            \PHP_BINARY,
-            '-d', 'auto_prepend_file=' . \dirname(__DIR__, 3) . '/vendor/autoload.php',
-            ...$args,
-        ];
-
-        $process = \proc_open($command, $descriptors, $pipes, $this->dir, $this->environment($env));
+        $process = \proc_open([\PHP_BINARY, ...$args], $descriptors, $pipes, $this->dir, $this->environment($env));
         \is_resource($process) or throw new \RuntimeException('Failed to start PHP.');
         \fclose($pipes[0]);
 

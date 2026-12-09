@@ -9,6 +9,8 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Spiral\Debug\Bootloader\DumperBootloader;
 use Spiral\Debug\Middleware\DumperMiddleware;
 
+require __DIR__ . '/../../../vendor/autoload.php';
+
 if ($_SERVER['REQUEST_URI'] === '/console') {
     (new DumperBootloader())->init();
     dump(['acceptance' => 'console-value']);

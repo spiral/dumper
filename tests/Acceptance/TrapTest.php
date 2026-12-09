@@ -55,9 +55,10 @@ final class TrapTest
             \fclose($listener);
         }
 
-        Assert::same($result->exitCode, 0, $result->stderr);
+        $output = "STDOUT:\n{$result->stdout}\nSTDERR:\n{$result->stderr}";
+        Assert::same($result->exitCode, 0, $output);
         Assert::string($result->stderr)->notContains('trap-value');
-        Assert::string($this->decode($payload))->contains('trap-value');
+        Assert::string($this->decode($payload))->contains('trap-value', $output);
     }
 
     /**
