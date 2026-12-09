@@ -1,26 +1,41 @@
-# Spiral: Colorful variable dumper
-
-[![Latest Stable Version](https://poser.pugx.org/spiral/dumper/version)](https://packagist.org/packages/spiral/dumper)
-[![Codecov](https://codecov.io/gh/spiral/dumper/branch/master/graph/badge.svg)](https://codecov.io/gh/spiral/dumper/)
-
-With `spiral/dumper`, developers can easily inspect and analyze variable values during the development process, making it an indispensable tool for debugging and troubleshooting in web and CLI applications.
-
-The component provides a wrapper over the `symfony/var-dumper` library. This component sends dumps directly to the browser within HTTP workers or to the `STDERR` output in other environments. 
-
 <p align="center">
-	<a href="https://spiral.dev/docs/basics-debug#spiral-dumper"><b>Documentation</b></a>
+    <a href="https://spiral.dev"><img alt="Spiral Framework" src="https://github.com/spiral/.github/raw/main/logo.svg" style="display: block"></a>
 </p>
 
+<p align="center">Colorful variable dumper for Spiral Framework and RoadRunner</p>
 
-## Installation
+<div align="center">
 
-Use [Composer](https://getcomposer.org/) to install the package:
+[![Documentation](https://img.shields.io/badge/Documentation-blue?style=for-the-badge&logo=gitbook&logoColor=white)](https://spiral.dev/docs/basics-debug#spiral-dumper)
+[![Sponsor](https://img.shields.io/static/v1?style=for-the-badge&label=&message=Sponsor&logo=githubsponsors&logoColor=white&color=%23EA4AAA)](https://github.com/sponsors/spiral)
+
+[![Psalm Level](https://shepherd.dev/github/spiral/dumper/level.svg)](https://shepherd.dev/github/spiral/dumper)
+[![Type Coverage](https://shepherd.dev/github/spiral/dumper/coverage.svg)](https://shepherd.dev/github/spiral/dumper)
+[![Codecov](https://codecov.io/gh/spiral/dumper/branch/3.0/graph/badge.svg)](https://app.codecov.io/gh/spiral/dumper/tree/3.0)
+
+</div>
+
+<br />
+
+This package wraps [`symfony/var-dumper`](https://symfony.com/doc/current/components/var_dumper.html) for Spiral
+applications: inside HTTP workers `dump()` writes HTML into the response, in other environments it writes colored
+output to `STDERR`. It also adds `\rr\dd()` for RoadRunner and an integration with [Buggregator](https://github.com/buggregator).
+
+## Get Started
+
+### Installation
 
 ```bash
 composer require spiral/dumper
 ```
 
-## Usage
+[![PHP](https://img.shields.io/packagist/php-v/spiral/dumper.svg?style=flat-square&logo=php)](https://packagist.org/packages/spiral/dumper)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/spiral/dumper.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/dumper)
+[![License](https://img.shields.io/packagist/l/spiral/dumper.svg?style=flat-square)](LICENSE)
+[![Total Downloads](https://img.shields.io/packagist/dt/spiral/dumper.svg?style=flat-square)](https://packagist.org/packages/spiral/dumper/stats)
+
+Add `Spiral\Debug\Bootloader\DumperBootloader` to the bootloaders of your application. It installs the dump handler
+unless the `VAR_DUMPER_FORMAT` environment variable is set, in which case Symfony's own handling applies.
 
 ### Symfony VarDumper
 
@@ -30,8 +45,15 @@ In your code:
 dump($variable);
 ```
 
-In an application using **RoadRunner**, you cannot use the `dd()` function. But the package provides an alternative `\rr\dd()` function.
-To use it, you need to add `Spiral\Debug\Middleware\DumperMiddleware` in the application, after `ErrorHandlerMiddleware`:
+When an output buffer is active, as in an HTTP worker, the dump goes there as HTML; otherwise it goes to `STDERR`.
+Labels are kept in both formats: with `symfony/var-dumper` 6.3+ named arguments become labels, e.g. `dump(user: $user)`.
+
+### `\rr\dd()` with RoadRunner
+
+In an application using **RoadRunner**, you cannot use the `dd()` function. The package provides an alternative
+`\rr\dd()` function: it dumps the given variables as HTML and throws `Spiral\Debug\Exception\DumpException`.
+To turn the exception into a response, add `Spiral\Debug\Middleware\DumperMiddleware` to the application after
+`ErrorHandlerMiddleware`:
 
 ```php
 use Spiral\Bootloader\Http\RoutesBootloader as BaseRoutesBootloader;
@@ -53,10 +75,12 @@ final class RoutesBootloader extends BaseRoutesBootloader
 }
 ```
 
+The middleware needs implementations of `psr/http-server-middleware` and `psr/http-factory` in the application.
+
 ### Buggregator
 
 The package provides a built-in integration with the [Buggregator](https://github.com/buggregator) service via
-[Trap](https://github.com/buggregator/trap) library.
+the [Trap](https://github.com/buggregator/trap) library.
 
 1. Run a Buggregator server:
     - Full server using Docker:
@@ -67,11 +91,7 @@ The package provides a built-in integration with the [Buggregator](https://githu
       ```bash
       ./vendor/bin/trap
       ```
-2. Use `trap()` function instead of `dump()` to send dumps to the Buggregator server:
+2. Use the `trap()` function instead of `dump()` to send dumps to the Buggregator server:
     ```php
     trap($variable);
     ```
-
-## License
-
-The MIT License (MIT). Please see [`LICENSE`](./LICENSE) for more information. Maintained by [SpiralScout](https://spiralscout.com).
