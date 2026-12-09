@@ -2,15 +2,17 @@
     "name": "spiral/dumper",
     "type": "library",
     "description": "Dumper for PHP variables based on Symfony VarDumper for Spiral Framework and RoadRunner",
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "dumper",
+        "var-dumper",
+        "debug",
+        "roadrunner",
+        "buggregator"
+    ],
     "homepage": "https://spiral.dev",
     "license": "MIT",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/dumper",
-        "docs": "https://spiral.dev/docs",
-        "forum": "https://forum.spiral.dev",
-        "chat": "https://discord.gg/V6EK4he"
-    },
     "authors": [
         {
             "name": "Anton Titov (wolfy-j)",
@@ -29,6 +31,12 @@
             "email": "maksim.smakouz@spiralscout.com"
         }
     ],
+    "support": {
+        "issues": "https://github.com/spiral/dumper/issues",
+        "source": "https://github.com/spiral/dumper",
+        "docs": "https://spiral.dev/docs/basics-debug",
+        "chat": "https://discord.gg/V6EK4he"
+    },
     "funding": [
         {
             "type": "github",
