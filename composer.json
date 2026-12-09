@@ -44,7 +44,7 @@
         }
     ],
     "require": {
-        "php": ">= 8.1",
+        "php": ">= 8.2",
         "buggregator/trap": "^1.8",
         "spiral/boot": "^3.7",
         "symfony/var-dumper": "^6.1 || ^7.0"
